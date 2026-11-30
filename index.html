@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Digital Birthday Bouquet</title>
+<meta name="theme-color" content="#350D20">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="floaters"></div>
+
+<main id="app">
+  <!-- 1. OPENING -->
+  <section class="page" id="p0"><div class="stack">
+    <p class="eyebrow fade d1">a little something for</p>
+    <h2 class="name fade d2" data-to></h2>
+    <h1 class="title fade d3">May your life always be filled with <em>flowers</em></h1>
+    <p class="sub fade d4" id="openMsg"></p>
+    <button class="pill fade d5" data-go="1">Open ✿</button>
+  </div></section>
+
+  <!-- 2. PASSWORD -->
+  <section class="page" id="p1"><div class="stack">
+    <p class="eyebrow">locked with love</p>
+    <h1 class="title">For You, My Love</h1>
+    <p class="sub">Enter our special date<br><small>DD · MM · YYYY</small></p>
+    <div class="pwdots" id="pwDots"></div>
+    <p class="pwmsg" id="pwMsg">&nbsp;</p>
+    <div class="keypad" id="keypad"></div>
+  </div></section>
+
+  <!-- 3. GIFT -->
+  <section class="page" id="p2"><div class="stack">
+    <div class="giftstage">
+      <div class="rays"></div>
+      <div class="gift" id="gift" role="button" aria-label="Open gift">
+        <div class="gb-body"></div>
+        <div class="gb-lid"><i class="bow l"></i><i class="bow r"></i></div>
+      </div>
+    </div>
+    <p class="title sm" id="giftTxt">Opening your gift...</p>
+    <small class="hint">tap the gift ♡</small>
+  </div></section>
+
+  <!-- 4. BOUQUET -->
+  <section class="page" id="p3"><div class="stack">
+    <h1 class="title">A Digital Bouquet</h1>
+    <svg id="bouquet" viewBox="0 0 300 420" aria-label="Bouquet"></svg>
+    <p class="sub" id="bqMsg"></p>
+  </div></section>
+
+  <!-- 5. LETTER -->
+  <section class="page" id="p4"><div class="stack">
+    <h1 class="title">A Letter For You</h1>
+    <div class="paper">
+      <span class="corner tl">✿</span><span class="corner br">❀</span>
+      <div class="typed" id="typed"></div>
+    </div>
+    <button class="pill sm ghost" id="skipType">Show all</button>
+  </div></section>
+
+  <!-- 6. PHOTOS -->
+  <section class="page" id="p5"><div class="stack wide">
+    <h1 class="title">Our Photo Memories</h1>
+    <p class="sub">tap a photo ✿</p>
+    <div class="polaroids" id="polaroids"></div>
+  </div></section>
+
+  <!-- 7. STORY -->
+  <section class="page" id="p6"><div class="stack wide">
+    <h1 class="title">Our Story</h1>
+    <div class="timeline" id="timeline"></div>
+  </div></section>
+
+  <!-- 8. MUSIC -->
+  <section class="page" id="p7"><div class="stack">
+    <h1 class="title">Our Songs</h1>
+    <div class="player">
+      <div class="vinyl" id="vinyl"><span>♪</span></div>
+      <h3 id="songTitle"></h3><p id="songArtist"></p>
+      <div class="viz" id="viz"></div>
+      <div class="bar" id="bar"><i id="barFill"></i></div>
+      <div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+      <div class="ctrl">
+        <button class="circle" id="mPrev" aria-label="Previous">⏮</button>
+        <button class="circle big" id="mPlay" aria-label="Play">▶</button>
+        <button class="circle" id="mNext" aria-label="Next">⏭</button>
+      </div>
+      <div class="tracks" id="tracks"></div>
+    </div>
+  </div></section>
+
+  <!-- 9. REASONS -->
+  <section class="page" id="p8"><div class="stack wide">
+    <h1 class="title">Reasons I'm Grateful To Know You</h1>
+    <p class="sub">tap each card ♡</p>
+    <div class="reasons" id="reasons"></div>
+  </div></section>
+
+  <!-- 10. JAR -->
+  <section class="page" id="p9"><div class="stack">
+    <h1 class="title">Gratitude Jar</h1>
+    <div class="jarwrap" id="jarwrap"><div class="jlid"></div><div class="jar" id="jar"></div></div>
+    <button class="pill" id="shake">Shake the Jar</button>
+    <div class="note" id="note"><p id="noteTxt">&nbsp;</p></div>
+  </div></section>
+
+  <!-- 11. FINAL -->
+  <section class="page" id="p10"><div class="stack">
+    <div class="glass">
+      <h1 class="title big">Happy Birthday!</h1>
+      <h2 class="name" data-to></h2>
+      <svg id="cake" viewBox="0 0 200 190" aria-label="Birthday cake"></svg>
+      <small class="hint" id="cakeHint">tap the cake to blow the candles 🕯</small>
+      <p class="sub" id="finalMsg"></p>
+      <button class="pill sm" id="closeBtn">Close ✿ Back to start</button>
+    </div>
+  </div></section>
+</main>
+
+<div id="pager"></div>
+<button id="musicBtn" class="circle" aria-label="Music on/off">♪</button>
+<nav id="nav">
+  <button id="prev" class="circle" aria-label="Back">‹</button>
+  <button id="next" class="circle" aria-label="Next">›</button>
+</nav>
+
+<div id="modal"><div class="mbox">
+  <img id="mImg" alt=""><p id="mCap"></p>
+  <div class="mrow"><button class="pill sm" id="mChange">Change photo</button><button class="pill sm ghost" id="mClose">Close</button></div>
+</div></div>
+<input type="file" id="file" accept="image/*" hidden>
+<div id="toast"></div>
+
+<script src="script.js?v=3"></script>
+</body>
+</html>
